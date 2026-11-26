@@ -1,8 +1,20 @@
 CashFlow API – Personal Expense Tracker
 
-Project Description
+A RESTful backend API built with Node.js, Express.js and MongoDB to help users manage their personal finances by recording income and expenses, tracking transactions and viewing financial summaries.
 
-CashFlow API is a backend REST API that helps users manage their finances by recording income and expenses and calculating their financial balance.
+Features
+
+- User registration and login
+- Password hashing using bcrypt
+- JWT authentication and protected routes
+- Create, retrieve, update and delete transactions
+- User-specific transaction access and privacy
+- Transaction validation
+- Filter transactions by category
+- Filter transactions by month and year
+- Sort transactions by date
+- Overall financial summary
+- Monthly financial summary using MongoDB aggregation
 
 Technologies Used
 
@@ -10,104 +22,102 @@ Technologies Used
 - Express.js
 - MongoDB Atlas
 - Mongoose
+- bcryptjs
+- JSON Web Token (JWT)
 - dotenv
 
-Installation and Setup
+Project Setup
 
-1. Clone this repository:
+1. Clone the repository
 
 git clone https://github.com/uchechibeatrice4-droid/CashFlow-API.git
 
-2. Navigate into the project folder:
+2. Navigate into the project folder
 
 cd CashFlow-API
 
-3. Install dependencies:
+3. Install dependencies
 
 npm install
 
-4. Create a ".env" file in the project root:
+4. Configure environment variables
+
+Create a ".env" file in the root directory and add:
 
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+JWT_EXPIRES_IN=1d
 
-Replace the MongoDB connection string with your own.
+Replace the placeholder values with your own credentials.
 
-5. Start the development server:
+Important: Never upload your ".env" file to GitHub.
+
+5. Start the development server
 
 npm run dev
 
-The API runs at:
+The API runs on:
 
-"http://localhost:5000"
+http://localhost:5000
 
 API Endpoints
 
-Base URL: "http://localhost:5000/api/transactions"
+Authentication
 
 Method| Endpoint| Description
-POST| "/"| Create a transaction
-GET| "/"| Retrieve all transactions
-GET| "/:id"| Retrieve a transaction by ID
-PUT| "/:id"| Update a transaction
-DELETE| "/:id"| Delete a transaction
-GET| "/summary"| Get income, expenses and balance
+POST| "/api/auth/register"| Register a new user
+POST| "/api/auth/login"| Login and receive JWT
 
-Testing the API
+Transactions
 
-Use Postman to test the endpoints.
+All transaction endpoints require JWT authentication.
 
-1. Create a transaction
+Method| Endpoint| Description
+POST| "/api/transactions"| Create a transaction
+GET| "/api/transactions"| Get all user transactions
+GET| "/api/transactions/:id"| Get a single transaction
+PUT| "/api/transactions/:id"| Update a transaction
+DELETE| "/api/transactions/:id"| Delete a transaction
+GET| "/api/transactions/summary"| Get overall financial summary
+GET| "/api/transactions/monthly-summary?month=11&year=2026"| Get monthly financial summary
 
-POST "/api/transactions"
+Transaction Filters
 
-Example JSON body:
+Filter by category:
 
-{
-  "title": "Salary",
-  "amount": 150000,
-  "type": "income",
-  "category": "Work"
-}
+GET /api/transactions?category=salary
 
-2. Retrieve all transactions
+Filter by month and year:
 
-GET "/api/transactions"
+GET /api/transactions?month=11&year=2026
 
-3. Retrieve one transaction
+Authentication
 
-GET "/api/transactions/:id"
+After logging in, copy the JWT token returned by the API.
 
-Replace ":id" with the transaction's MongoDB ID.
+For protected transaction requests, include it in the Authorization header:
 
-4. Update a transaction
+Authorization: Bearer YOUR_JWT_TOKEN
 
-PUT "/api/transactions/:id"
+Each user can only access their own transactions.
 
-Send the updated transaction details in the JSON body.
+Financial Summary
 
-5. Delete a transaction
+The API calculates:
 
-DELETE "/api/transactions/:id"
+- Total income
+- Total expenses
+- Balance
 
-6. Get financial summary
+Financial summaries are calculated using MongoDB aggregation.
 
-GET "/api/transactions/summary"
+Testing
 
-Returns total income, total expenses and the remaining balance.
-
-Database
-
-The project uses MongoDB Atlas to store transaction records.
-
-Each transaction contains:
-
-- Title
-- Amount
-- Type (income or expense)
-- Category
-- Date
+API endpoints can be tested using Postman.
 
 Author
+
 Uchechi Peter
-CashFlow API – Personal Expense Tracker Project.
+
+GitHub: "uchechibeatrice4-droid" (https://github.com/uchechibeatrice4-droid)

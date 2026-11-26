@@ -6,6 +6,8 @@ const express = require('express');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const transactionRoutes = require('./routes/transactionRoutes');
+const authRoutes = require('./routes/authRoutes');
+
 
 // Load environment variables
 dotenv.config();
@@ -21,6 +23,9 @@ app.use(express.json());
 
 // Use transaction routes
 app.use('/api/transactions', transactionRoutes);
+
+// Use authentication routes
+app.use('/api/auth', authRoutes);
 
 // Test route
 app.get('/', (req, res) => {
